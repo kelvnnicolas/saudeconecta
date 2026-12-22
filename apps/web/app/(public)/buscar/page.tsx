@@ -11,18 +11,7 @@ import { ProfessionalCard } from "@/components/busca/ProfessionalCard";
 import { api } from "@/lib/api";
 import { useCurrentUser } from "@/lib/use-current-user";
 import type { ProfissionalSearchResult } from "@/lib/types";
-
-// Agrupamento de UX só do frontend — GET /profissionais não tem conceito de
-// "categoria", cada tile aqui manda uma busca de texto (q) com o nome da
-// especialidade. Ver docs/design/telas/MANIFEST.md.
-const CATEGORIAS = [
-  { icon: "medical_services", label: "Enfermagem & Técnicos", q: "enfermagem" },
-  { icon: "stethoscope", label: "Médicos & Plantonistas", q: "medicina" },
-  { icon: "accessibility_new", label: "Fisioterapia", q: "fisioterapia" },
-  { icon: "volunteer_activism", label: "Cuidadores Home Care", q: "cuidador" },
-  { icon: "nutrition", label: "Nutrição Clínica", q: "nutrição" },
-  { icon: "psychology", label: "Psicologia & Fono", q: "psicologia" },
-];
+import { ATALHOS_DE_ESPECIALIDADE } from "@/lib/especialidades";
 
 // A landing manda `?esp=<slug>`; cada slug vira o termo de busca que a tela já usa
 // (a busca por texto `q` casa o nome da especialidade). Slug desconhecido é ignorado.
@@ -72,7 +61,7 @@ export default function BuscarPage() {
 
   return (
     <>
-      <main className={`flex-1 pt-space-md ${session ? "pb-24 lg:pb-space-xl" : "pb-space-xl"} px-gutter flex flex-col gap-space-md bg-surface min-h-screen`}>
+      <main className={`flex-1 pt-space-md ${session ? "pb-24 lg:pb-space-xl" : "pb-space-xl"} mx-auto w-full max-w-5xl px-gutter flex flex-col gap-space-md bg-surface min-h-screen`}>
         {/* Quem está logado já tem a barra de navegação do app; visitante tem "Entrar". */}
         {!loading && !session && (
           <div className="flex items-center justify-between">
@@ -92,8 +81,9 @@ export default function BuscarPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             type="text"
+            aria-label="Buscar por nome ou especialidade"
             placeholder="Buscar por nome ou especialidade..."
-            className="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline neu-surface focus:outline-none focus:ring-2 focus:ring-primary-container"
+            className="w-full h-12 pl-11 pr-12 rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline neu-inset-sm focus:outline-none focus:ring-2 focus:ring-primary"
           />
           {query && (
             <button
@@ -110,16 +100,16 @@ export default function BuscarPage() {
         <div>
           <div className="flex items-center justify-between mb-space-sm">
             <h2 className="font-title-md text-title-md text-on-surface">Especialidades</h2>
-            <Link href="/buscar" className="font-label-sm text-label-sm text-primary">Ver todas</Link>
+            <Link href="/buscar" className="inline-flex items-center min-h-11 px-1 rounded-lg font-label-sm text-label-sm text-primary">Ver todas</Link>
           </div>
-          <div className="grid grid-cols-2 gap-space-sm">
-            {CATEGORIAS.map((cat) => (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-space-sm">
+            {ATALHOS_DE_ESPECIALIDADE.map((cat) => (
               <button
                 key={cat.label}
                 onClick={() => setQuery(cat.q)}
                 aria-pressed={query.trim().toLowerCase() === cat.q}
-                className={`flex items-center gap-space-xs px-space-sm py-space-sm rounded-xl bg-surface-container-lowest neu-surface text-left ${
-                  query.trim().toLowerCase() === cat.q ? "ring-2 ring-primary" : ""
+                className={`min-h-11 flex items-center gap-space-xs px-space-sm py-space-sm rounded-xl border text-left ${
+                  query.trim().toLowerCase() === cat.q ? "bg-primary-fixed border-primary ring-1 ring-primary" : "bg-surface-container-lowest border-outline-control"
                 }`}
               >
                 <MaterialIcon name={cat.icon} className="text-primary text-[20px]" />
@@ -132,7 +122,7 @@ export default function BuscarPage() {
         {!ehProfissional && (
           <Link
             href="/demandas/nova"
-            className="flex items-center justify-between bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-2xl p-space-md neu-surface"
+            className="vidro-acento flex items-center justify-between rounded-2xl p-space-md"
           >
             <div className="flex items-center gap-space-sm">
               <MaterialIcon name="emergency" className="text-[24px]" />
@@ -151,8 +141,8 @@ export default function BuscarPage() {
             type="button"
             onClick={() => setApenasConferidos((v) => !v)}
             aria-pressed={apenasConferidos}
-            className={`mb-space-sm inline-flex items-center gap-1 h-11 px-space-sm rounded-full bg-surface-container-lowest neu-surface font-label-sm text-label-sm text-on-surface ${
-              apenasConferidos ? "ring-2 ring-secondary" : ""
+            className={`mb-space-sm inline-flex items-center gap-1 h-11 px-space-sm rounded-full border font-label-sm text-label-sm ${
+              apenasConferidos ? "bg-secondary-container border-secondary text-on-secondary-container" : "bg-surface-container-lowest border-outline-control text-on-surface"
             }`}
           >
             <MaterialIcon name="verified" className="text-[16px]" />

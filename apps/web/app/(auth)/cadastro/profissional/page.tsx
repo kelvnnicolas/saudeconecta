@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Header } from "@/components/ui/Header";
+import { FundoAuth } from "@/components/ui/FundoAuth";
+import { CartaoVidroAuth } from "@/components/ui/CartaoVidroAuth";
 import { CidadeEstadoFields } from "@/components/ui/CidadeEstadoFields";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { CampoSenha, ChecklistSenha } from "@/components/ui/CampoSenha";
@@ -70,10 +71,9 @@ export default function CadastroProfissionalPage() {
 
   return (
     <>
-      <Header title="Detalhes do Profissional" backHref="/entrar" semEntrar />
-      <main className="flex-1 pt-16 pb-space-xl px-gutter bg-surface min-h-screen">
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-md max-w-sm w-full mx-auto mt-space-sm">
-          <h1 className="font-headline-md text-headline-md text-on-surface">Crie seu perfil profissional</h1>
+      <FundoAuth variante="profissional">
+        <CartaoVidroAuth titulo="Crie seu perfil profissional" largo>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-md">
 
           <section className="flex flex-col gap-space-sm">
             <h2 className="font-title-md text-title-md text-on-surface">Dados pessoais</h2>
@@ -165,7 +165,7 @@ export default function CadastroProfissionalPage() {
           <button
             type="submit"
             disabled={enviando}
-            className="h-12 rounded-xl neu-surface neu-pressable bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs disabled:opacity-60"
+            className="vidro-acento h-12 rounded-full transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label-md text-label-md flex items-center justify-center gap-space-xs disabled:opacity-60"
           >
             {enviando ? "Enviando..." : "Concluir cadastro profissional"}
             <MaterialIcon name="arrow_forward" className="text-[18px]" />
@@ -174,7 +174,8 @@ export default function CadastroProfissionalPage() {
             Já tem conta? <Link href="/entrar" className="text-primary">Entrar</Link>
           </span>
         </form>
-      </main>
+        </CartaoVidroAuth>
+      </FundoAuth>
     </>
   );
 }

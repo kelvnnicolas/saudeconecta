@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
-import { Logo } from "@/components/ui/Logo";
+import { FundoAuth } from "@/components/ui/FundoAuth";
+import { CartaoVidroAuth } from "@/components/ui/CartaoVidroAuth";
 import { AvisoDialogo } from "@/components/ui/AvisoDialogo";
 import { CampoSenha } from "@/components/ui/CampoSenha";
 import { mensagemDeErroAuth } from "@/lib/erros-auth";
@@ -37,7 +38,7 @@ const MSG_LINKEDIN_INDISPONIVEL =
 const LOGIN_FACEBOOK = process.env.NEXT_PUBLIC_FACEBOOK_LOGIN === "true";
 
 const PAPEIS: { valor: PapelEntrada; rotulo: string; criar: string; href: string }[] = [
-  { valor: "empresa", rotulo: "Empresa ou pessoa", criar: "Criar conta de empresa", href: "/cadastro/empresa" },
+  { valor: "empresa", rotulo: "Empresa ou família", criar: "Criar conta para contratar", href: "/cadastro/empresa" },
   { valor: "profissional", rotulo: "Profissional", criar: "Criar conta de profissional", href: "/cadastro/profissional" },
 ];
 
@@ -173,14 +174,10 @@ export default function EntrarPage() {
   }
 
   return (
-    <main className="relative flex-1 flex flex-col justify-center px-gutter py-space-xl bg-surface min-h-screen gap-space-lg">
-      <div className="flex flex-col items-center gap-space-xs">
-        <Logo />
-        <h1 className="font-headline-lg text-headline-lg text-on-surface">Entre para começar</h1>
-      </div>
-
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-sm max-w-sm w-full mx-auto">
-        <div role="radiogroup" aria-label="Tipo de conta" className="vidro flex rounded-full p-1">
+    <FundoAuth>
+      <CartaoVidroAuth titulo="Entre para começar">
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-sm">
+        <div role="radiogroup" aria-label="Tipo de conta" className="neu-inset-sm bg-surface-container-lowest flex rounded-full p-1">
           {PAPEIS.map((papel) => {
             const ativo = papelEscolhido === papel.valor;
             return (
@@ -248,72 +245,84 @@ export default function EntrarPage() {
 
         <div className="flex items-center gap-space-sm text-on-surface-variant font-caption text-caption">
           <div className="flex-1 h-px bg-outline-variant" />
-          ou
+          ou continue com
           <div className="flex-1 h-px bg-outline-variant" />
         </div>
 
-        <button
-          type="button"
-          onClick={entrarComGoogle}
-          disabled={provedorSocial !== null}
-          className="h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs neu-surface neu-pressable disabled:opacity-60"
-        >
-          <MaterialIcon name="account_circle" className="text-[20px]" />
-          {provedorSocial === "google" ? "Conectando..." : "Continuar com Google"}
-        </button>
-
-        <button
-          type="button"
-          onClick={entrarComLinkedIn}
-          disabled={provedorSocial !== null}
-          className="h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs neu-surface neu-pressable disabled:opacity-60"
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-            <rect width="20" height="20" rx="4" fill="#0A66C2" />
-            <path
-              d="M6.94 7.5H4.56V15.5H6.94V7.5ZM5.75 6.44C6.54 6.44 7.06 5.9 7.06 5.22C7.06 4.53 6.55 4 5.77 4C4.99 4 4.46 4.53 4.46 5.22C4.46 5.9 4.98 6.44 5.74 6.44H5.75ZM8.36 15.5H10.74V11.09C10.74 10.85 10.76 10.61 10.83 10.44C11.02 9.96 11.46 9.46 12.2 9.46C13.17 9.46 13.56 10.2 13.56 11.28V15.5H15.94V11C15.94 8.8 14.77 7.78 13.21 7.78C11.93 7.78 11.37 8.49 11.05 8.98H11.07V7.9L8.36 7.9C8.4 8.75 8.36 15.5 8.36 15.5Z"
-              fill="#fff"
-            />
-          </svg>
-          {provedorSocial === "linkedin" ? "Conectando..." : "Continuar com LinkedIn"}
-          {linkedinAtivo === false && provedorSocial !== "linkedin" && (
-            <span className="rounded-full bg-on-surface/10 px-2 py-0.5 font-label-sm text-label-sm text-on-surface-variant">
-              Em breve
-            </span>
-          )}
-        </button>
-
-        {LOGIN_FACEBOOK && (
+        <div className={`grid gap-space-xs ${LOGIN_FACEBOOK ? "grid-cols-3" : "grid-cols-2"}`}>
           <button
             type="button"
-            onClick={entrarComFacebook}
+            onClick={entrarComGoogle}
             disabled={provedorSocial !== null}
-            className="h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs neu-surface neu-pressable disabled:opacity-60"
+            aria-label={provedorSocial === "google" ? "Conectando com o Google" : "Continuar com Google"}
+            className="min-h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs neu-surface-sm neu-pressable disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <MaterialIcon name="account_circle" className="text-[20px]" />
+            {provedorSocial === "google" ? "Conectando..." : "Google"}
+          </button>
+
+          <button
+            type="button"
+            onClick={entrarComLinkedIn}
+            disabled={provedorSocial !== null}
+            aria-label={
+              provedorSocial === "linkedin"
+                ? "Conectando com o LinkedIn"
+                : linkedinAtivo === false
+                  ? "Continuar com LinkedIn (em breve)"
+                  : "Continuar com LinkedIn"
+            }
+            className="min-h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex flex-wrap items-center justify-center gap-x-space-xs gap-y-0.5 py-1 neu-surface-sm neu-pressable disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
-              <circle cx="10" cy="10" r="10" fill="#1877F2" />
+              <rect width="20" height="20" rx="4" fill="#0A66C2" />
               <path
-                d="M13.2 12.7l.44-2.7h-2.59V8.28c0-.74.36-1.46 1.53-1.46h1.18V4.53s-1.08-.18-2.11-.18c-2.15 0-3.56 1.3-3.56 3.66v2.06H5.83v2.7h2.26v6.53c.45.07.92.11 1.4.11s.94-.04 1.4-.11V12.7h2.31z"
+                d="M6.94 7.5H4.56V15.5H6.94V7.5ZM5.75 6.44C6.54 6.44 7.06 5.9 7.06 5.22C7.06 4.53 6.55 4 5.77 4C4.99 4 4.46 4.53 4.46 5.22C4.46 5.9 4.98 6.44 5.74 6.44H5.75ZM8.36 15.5H10.74V11.09C10.74 10.85 10.76 10.61 10.83 10.44C11.02 9.96 11.46 9.46 12.2 9.46C13.17 9.46 13.56 10.2 13.56 11.28V15.5H15.94V11C15.94 8.8 14.77 7.78 13.21 7.78C11.93 7.78 11.37 8.49 11.05 8.98H11.07V7.9L8.36 7.9C8.4 8.75 8.36 15.5 8.36 15.5Z"
                 fill="#fff"
               />
             </svg>
-            {provedorSocial === "facebook" ? "Conectando..." : "Continuar com Facebook"}
+            {provedorSocial === "linkedin" ? "Conectando..." : "LinkedIn"}
+            {linkedinAtivo === false && provedorSocial !== "linkedin" && (
+              <span className="rounded-full bg-on-surface/10 px-2 py-0.5 font-label-sm text-label-sm text-on-surface-variant">
+                Em breve
+              </span>
+            )}
           </button>
-        )}
+
+          {LOGIN_FACEBOOK && (
+            <button
+              type="button"
+              onClick={entrarComFacebook}
+              disabled={provedorSocial !== null}
+              aria-label={provedorSocial === "facebook" ? "Conectando com o Facebook" : "Continuar com Facebook"}
+              className="min-h-12 rounded-xl bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-xs neu-surface-sm neu-pressable disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="flex-shrink-0">
+                <circle cx="10" cy="10" r="10" fill="#1877F2" />
+                <path
+                  d="M13.2 12.7l.44-2.7h-2.59V8.28c0-.74.36-1.46 1.53-1.46h1.18V4.53s-1.08-.18-2.11-.18c-2.15 0-3.56 1.3-3.56 3.66v2.06H5.83v2.7h2.26v6.53c.45.07.92.11 1.4.11s.94-.04 1.4-.11V12.7h2.31z"
+                  fill="#fff"
+                />
+              </svg>
+              {provedorSocial === "facebook" ? "Conectando..." : "Facebook"}
+            </button>
+          )}
+        </div>
       </form>
 
-      <div className="flex flex-col items-center gap-space-xs">
+      <div className="flex flex-col items-center gap-space-xs text-center">
         <span className="font-body-md text-body-md text-on-surface-variant">Ainda não tem cadastro?</span>
         <Link href={papelAtual.href} className="min-h-11 inline-flex items-center font-label-md text-label-md text-primary underline underline-offset-4">
           {papelAtual.criar}
         </Link>
       </div>
+      </CartaoVidroAuth>
       <AvisoDialogo
         aberto={avisoTipo !== null}
         onFechar={() => setAvisoTipo(null)}
         {...avisoDeTipoDeConta(avisoTipo?.papel ?? "empresa")}
         onConfirmar={entrarNoTipoCerto}
       />
-    </main>
+    </FundoAuth>
   );
 }

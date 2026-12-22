@@ -159,14 +159,14 @@ const EMPRESA: ConfigNavegacao = (() => {
   const mensagens = MENSAGENS("mensagens");
   return {
     papel: "empresa",
-    rotuloDoPapel: "Empresa",
+    rotuloDoPapel: "Contratante",
     principais: [INICIO, demandas, buscar],
     mensagens,
     acao: { ...publicar, rotulo: "Publicar demanda" },
     // O destino central é a ação que a empresa mais repete, como o "Publicar" do LinkedIn.
     barraInferior: [INICIO, demandas, publicar, buscar, mensagens],
     menuEu: [
-      { id: "perfil", rotulo: "Perfil da organização", href: "/perfil", icone: "apartment", acesso: "logado" },
+      { id: "perfil", rotulo: "Meu perfil", href: "/perfil", icone: "apartment", acesso: "logado" },
       {
         id: "assinatura",
         rotulo: "Assinatura e plano",

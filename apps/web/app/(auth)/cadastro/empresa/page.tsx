@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Header } from "@/components/ui/Header";
+import { FundoAuth } from "@/components/ui/FundoAuth";
+import { CartaoVidroAuth } from "@/components/ui/CartaoVidroAuth";
 import { CidadeEstadoFields } from "@/components/ui/CidadeEstadoFields";
 import { MaterialIcon } from "@/components/ui/MaterialIcon";
 import { CampoSenha, ChecklistSenha } from "@/components/ui/CampoSenha";
@@ -17,7 +18,7 @@ import type { TipoEmpresa } from "@/lib/types";
 import { consumirEmailCadastro } from "@/lib/cadastro-prefill";
 
 const TIPOS: { value: TipoEmpresa; label: string; icon: string }[] = [
-  { value: "pessoa_fisica", label: "Pessoa Física / Família", icon: "family_restroom" },
+  { value: "pessoa_fisica", label: "Família ou pessoa física", icon: "family_restroom" },
   { value: "clinica", label: "Clínica", icon: "local_hospital" },
   { value: "hospital", label: "Hospital", icon: "local_hospital" },
   { value: "homecare", label: "Empresa Home Care", icon: "domain" },
@@ -81,10 +82,9 @@ export default function CadastroEmpresaPage() {
 
   return (
     <>
-      <Header title="Cadastro de Empresa/Pessoa" backHref="/entrar" semEntrar />
-      <main className="flex-1 pt-16 pb-space-xl px-gutter bg-surface min-h-screen">
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-md max-w-sm w-full mx-auto mt-space-sm">
-          <h1 className="font-headline-md text-headline-md text-on-surface">Cadastre-se para contratar</h1>
+      <FundoAuth variante="claro">
+        <CartaoVidroAuth titulo="Cadastre-se para contratar" largo>
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-md">
 
           <section className="flex flex-col gap-space-sm">
             <h2 className="font-title-md text-title-md text-on-surface">Tipo de contratante</h2>
@@ -118,7 +118,7 @@ export default function CadastroEmpresaPage() {
               <span className="font-label-md text-label-md text-on-surface">
                 {tipoSelecionado === "pessoa_fisica" ? "Nome da família (opcional)" : "Nome da empresa"}
               </span>
-              <input {...register("nomeFantasia")} placeholder="ex: Clínica Estar Home Care" className="h-12 px-space-md rounded-xl bg-surface-container-lowest neu-inset-sm" />
+              <input {...register("nomeFantasia")} placeholder={tipoSelecionado === "pessoa_fisica" ? "ex: Família Silveira" : "ex: Clínica Estar Home Care"} className="h-12 px-space-md rounded-xl bg-surface-container-lowest neu-inset-sm" />
               {errors.nomeFantasia && <span className="font-caption text-caption text-error">{errors.nomeFantasia.message}</span>}
             </label>
             <label className="flex flex-col gap-1">
@@ -157,7 +157,7 @@ export default function CadastroEmpresaPage() {
           <button
             type="submit"
             disabled={enviando}
-            className="h-12 rounded-xl neu-surface neu-pressable bg-primary text-on-primary font-label-md text-label-md disabled:opacity-60"
+            className="vidro-acento h-12 rounded-full transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label-md text-label-md disabled:opacity-60"
           >
             {enviando ? "Enviando..." : "Concluir cadastro"}
           </button>
@@ -165,7 +165,8 @@ export default function CadastroEmpresaPage() {
             Já tem conta? <Link href="/entrar" className="text-primary">Entrar</Link>
           </span>
         </form>
-      </main>
+        </CartaoVidroAuth>
+      </FundoAuth>
     </>
   );
 }

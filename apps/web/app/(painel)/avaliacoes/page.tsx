@@ -35,7 +35,7 @@ export default function MinhasAvaliacoesPage() {
     <>
       <main className="flex-1 pt-space-md pb-24 px-gutter bg-surface min-h-screen flex flex-col gap-space-md">
         <div className="flex items-center justify-between">
-          <h1 className="font-headline-md text-headline-md text-on-surface">Minhas Avaliações</h1>
+          <h1 className="font-headline-md text-headline-md text-on-surface">Avaliações e reputação</h1>
           <div className="flex items-center gap-space-xs">
             {media != null && (
               <span className="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface">
