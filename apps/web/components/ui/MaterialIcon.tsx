@@ -1,14 +1,13 @@
-// O CSS da fonte de ícones (Google Fonts) fixa `display: inline-block` fora das camadas do
-// Tailwind e vence `hidden`/`sm:hidden`. Para esconder um ícone por tamanho de tela, use o
-// modificador importante (`sm:!hidden`, `lg:!block`) ou esconda um elemento em volta.
 export function MaterialIcon({
   name,
   className = "",
   filled = false,
+  size,
 }: {
   name: string;
   className?: string;
   filled?: boolean;
+  size?: number;
 }) {
   return (
     <span
@@ -16,7 +15,7 @@ export function MaterialIcon({
       // "forum"... antes do rótulo. Quem precisa de nome acessível usa aria-label no botão/link.
       aria-hidden="true"
       className={`material-symbols-outlined ${className}`}
-      style={filled ? { fontVariationSettings: "'FILL' 1" } : undefined}
+      style={{ fontVariationSettings: filled ? "'FILL' 1" : undefined, fontSize: size }}
     >
       {name}
     </span>

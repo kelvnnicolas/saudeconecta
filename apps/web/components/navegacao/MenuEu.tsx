@@ -119,7 +119,7 @@ export function MenuEu() {
           role="menu"
           aria-label="Conta"
           onKeyDown={aoTeclarNoMenu}
-          className="absolute right-0 top-14 w-72 max-w-[calc(100vw-2rem)] rounded-2xl neu-surface bg-surface-container-lowest p-space-sm flex flex-col gap-space-xs z-50"
+          className="vidro vidro-painel absolute right-0 top-14 w-72 max-w-[calc(100vw-2rem)] rounded-2xl p-space-sm flex flex-col gap-space-xs z-50"
         >
           <div className="px-space-sm py-space-xs flex flex-col">
             <span className="font-title-md text-title-md text-on-surface line-clamp-1">{nome}</span>

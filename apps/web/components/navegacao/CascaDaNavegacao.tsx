@@ -30,7 +30,7 @@ export function CascaDaNavegacao({ children }: { children: React.ReactNode }) {
       <div
         style={{ paddingTop: topo }}
         // Cada tela tem min-h-screen no <main>; desconta a barra para não criar rolagem à toa.
-        className="flex-1 flex flex-col [&_main]:min-h-[calc(100dvh-4rem-env(safe-area-inset-top,0px))]"
+        className="flex-1 flex flex-col pb-[env(safe-area-inset-bottom,0px)] lg:pb-0 [&_main]:min-h-[calc(100dvh-4rem-env(safe-area-inset-top,0px))]"
       >
         <div className="mx-auto w-full max-w-5xl flex-1 flex flex-col">{children}</div>
       </div>

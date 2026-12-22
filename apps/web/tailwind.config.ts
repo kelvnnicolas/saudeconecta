@@ -1,6 +1,6 @@
 import type { Config } from "tailwindcss";
 
-// Paleta neumorphic/skeuomorphic (docs/design/telas/... demo "Soft UI Kit").
+// Tokens semânticos de cor e elevação do design system SaúdeConecta.
 // Cores resolvem em CSS custom properties definidas em app/globals.css (:root
 // + prefers-color-scheme + [data-theme]), então claro/escuro são o mesmo
 // arquivo de tokens — nada aqui muda entre temas, só os valores das variáveis.
@@ -29,20 +29,21 @@ const config: Config = {
       colors: comTransparencia({
         "on-surface": "var(--ink)",
         "on-surface-variant": "var(--ink-soft)",
-        "surface-container-lowest": "var(--bg)",
-        "surface-container-low": "var(--bg)",
-        "surface-container": "var(--bg)",
-        "surface-container-high": "var(--bg)",
-        "surface-container-highest": "var(--bg)",
+        "surface-container-lowest": "var(--surface-lowest)",
+        "surface-container-low": "var(--surface-low)",
+        "surface-container": "var(--surface-container)",
+        "surface-container-high": "var(--surface-high)",
+        "surface-container-highest": "var(--surface-highest)",
         surface: "var(--bg)",
-        "surface-variant": "var(--bg)",
-        "surface-bright": "var(--bg)",
-        "surface-dim": "var(--bg)",
+        "surface-variant": "var(--surface-container)",
+        "surface-bright": "var(--surface-lowest)",
+        "surface-dim": "var(--surface-high)",
         "surface-tint": "var(--accent)",
         background: "var(--bg)",
         "on-background": "var(--ink)",
         outline: "var(--ink-mute)",
         "outline-variant": "var(--line)",
+        "outline-control": "var(--control-line)",
 
         primary: "var(--accent)",
         "primary-container": "var(--accent-2)",
@@ -63,7 +64,7 @@ const config: Config = {
 
         tertiary: "var(--tertiary)",
         "tertiary-container": "var(--tertiary-soft)",
-        "on-tertiary": "#ffffff",
+        "on-tertiary": "var(--tertiary-ink)",
         "on-tertiary-container": "var(--tertiary)",
         "tertiary-fixed": "var(--tertiary-soft)",
         "tertiary-fixed-dim": "var(--tertiary-soft)",
@@ -72,7 +73,7 @@ const config: Config = {
 
         error: "var(--error)",
         "error-container": "var(--error-soft)",
-        "on-error": "#ffffff",
+        "on-error": "var(--error-ink)",
         "on-error-container": "var(--on-error-soft)",
 
         "inverse-surface": "var(--ink)",
@@ -80,10 +81,10 @@ const config: Config = {
         "inverse-primary": "var(--accent-soft)",
       }),
       boxShadow: {
-        neu: "8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light)",
-        "neu-sm": "5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light)",
-        "neu-inset": "inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light)",
-        "neu-inset-sm": "inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light)",
+        neu: "var(--shadow-surface)",
+        "neu-sm": "var(--shadow-control)",
+        "neu-inset": "var(--shadow-inset)",
+        "neu-inset-sm": "var(--shadow-inset)",
       },
       borderRadius: {
         DEFAULT: "0.25rem",
@@ -112,37 +113,38 @@ const config: Config = {
         "body-md": ["var(--font-inter)"],
         "label-md": ["var(--font-inter)"],
         "label-sm": ["var(--font-inter)"],
-        "title-md": ["var(--font-quicksand)", "var(--font-inter)"],
-        "headline-xl": ["var(--font-quicksand)", "var(--font-inter)"],
-        "headline-md": ["var(--font-quicksand)", "var(--font-inter)"],
-        "headline-lg": ["var(--font-quicksand)", "var(--font-inter)"],
-        "display-rating": ["var(--font-quicksand)", "var(--font-inter)"],
+        brand: ["var(--font-quicksand)", "var(--font-inter)", "sans-serif"],
+        "title-md": ["var(--font-titulo, var(--font-inter))", "sans-serif"],
+        "headline-xl": ["var(--font-titulo, var(--font-inter))", "sans-serif"],
+        "headline-md": ["var(--font-titulo, var(--font-inter))", "sans-serif"],
+        "headline-lg": ["var(--font-titulo, var(--font-inter))", "sans-serif"],
+        "display-rating": ["var(--font-inter)", "sans-serif"],
       },
       fontSize: {
-        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
-        caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
-        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
-        "label-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
-        "title-md": ["18px", { lineHeight: "26px", fontWeight: "600" }],
+        "body-lg": ["1rem", { lineHeight: "1.5rem", fontWeight: "400" }],
+        caption: ["0.75rem", { lineHeight: "1rem", fontWeight: "400" }],
+        "body-md": ["0.875rem", { lineHeight: "1.25rem", fontWeight: "400" }],
+        "label-md": ["0.875rem", { lineHeight: "1.25rem", fontWeight: "500" }],
+        "title-md": ["1.125rem", { lineHeight: "1.625rem", fontWeight: "600" }],
         "headline-xl": [
-          "32px",
-          { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" },
+          "2rem",
+          { lineHeight: "2.5rem", letterSpacing: "-0.02em", fontWeight: "700" },
         ],
         "headline-md": [
-          "20px",
-          { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" },
+          "1.25rem",
+          { lineHeight: "1.75rem", letterSpacing: "-0.01em", fontWeight: "600" },
         ],
         "headline-lg": [
-          "24px",
-          { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" },
+          "1.5rem",
+          { lineHeight: "2rem", letterSpacing: "-0.015em", fontWeight: "700" },
         ],
-        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+        "label-sm": ["0.75rem", { lineHeight: "1rem", fontWeight: "500" }],
         // Único momento de peso tipográfico grande do sistema — reservado pra
         // nota média de avaliação (o dado mais decisivo pra confiança num
         // marketplace de serviços). Ver /profissional/[id]. Inspirado no
         // rating-display do DESIGN.md da Airbnb (awesome-claude-design).
         "display-rating": [
-          "40px",
+          "2.5rem",
           { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" },
         ],
       },

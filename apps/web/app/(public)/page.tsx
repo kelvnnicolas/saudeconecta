@@ -14,7 +14,7 @@ import { RodapeLanding } from "@/components/landing/RodapeLanding";
 
 export default function LandingPage() {
   return (
-    <main className="flex-1 flex flex-col bg-surface">
+    <main className="flex-1 flex flex-col bg-surface [--font-titulo:var(--font-quicksand)]">
       <HeaderLanding />
       <HeroLanding />
       <SecaoEmpresas />

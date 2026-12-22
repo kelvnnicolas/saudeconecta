@@ -32,12 +32,11 @@ const SERVICOS_SUGERIDOS = [
   "Curativos e cuidados com feridas",
 ];
 
-// Mesma aparência para todos os campos; as sugestões (turno, serviço) são botões de verdade,
-// com relevo, porque nesse tema o fundo dos "containers" é igual ao da página.
+// Os campos usam superfície sólida; sugestões são controles com limite visível.
 const CAMPO =
   "h-12 w-full min-w-0 px-space-md rounded-xl bg-surface-container-lowest text-on-surface placeholder:text-outline neu-inset-sm focus:outline-none focus:ring-2 focus:ring-primary";
 const SUGESTAO =
-  "min-h-9 px-space-sm py-1.5 rounded-full text-on-surface-variant font-caption text-caption shadow-[3px_3px_6px_var(--shadow-dark),-3px_-3px_6px_var(--shadow-light)] neu-pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+  "min-h-11 px-space-sm py-1.5 rounded-full bg-surface-container-low border border-outline-control text-on-surface-variant font-caption text-caption neu-pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 // Data de hoje no fuso do aparelho (AAAA-MM-DD), para não oferecer dias que já passaram.
 function hojeIso() {

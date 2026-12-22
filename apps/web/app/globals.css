@@ -2,52 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tokens do Soft UI Kit (docs/design/telas/, demo publicada como Artifact) —
-   claro é a definição em :root; escuro redefine as mesmas variáveis, nunca
-   cores soltas nos componentes. Ver app/(painel)/perfil para o botão que
-   grava a preferência em [data-theme]. */
+/* Design system SaúdeConecta — superfícies sólidas para conteúdo e vidro
+   para controles flutuantes (docs/decisions/0001-regra-de-vidro.md). */
 :root {
-  --bg: #e8e5f3;
-  --ink: #332f4a;
-  --ink-soft: #726d8c;
-  /* Terceiro degrau de texto — mais claro que --ink-soft, só pra metadado
-     verdadeiramente secundário (timestamp, contagem). Antes disso, `outline`
-     e `on-surface-variant` apontavam pra mesma variável e renderizavam
-     idênticos — nenhuma hierarquia real entre "texto secundário" e "metadado
-     apagado". Inspirado no tier ink/body/muted do DESIGN.md da Airbnb. */
-  --ink-mute: #837e9c;
-  --line: #cac5de;
+  --bg: #f4f1f9;
+  --surface-lowest: #ffffff;
+  --surface-low: #faf8fd;
+  --surface-container: #efebf7;
+  --surface-high: #e8e3f2;
+  --surface-highest: #e0d9ed;
+  --ink: #302c44;
+  --ink-soft: #5a546f;
+  --ink-mute: #625c76;
+  --line: #d9d3e5;
+  --control-line: #807994;
 
   --accent: #642fd9;
   --accent-2: #4e22b0;
-  --accent-soft: #dcd2f8;
+  --accent-soft: #e3dafa;
   --accent-ink: #ffffff;
 
-  /* Teal da marca: --secondary serve a texto e ícone (4,4:1 sobre o fundo); o teal
-     puro #14b8a6 só aparece em preenchimento e indicador (--secondary-fill). */
-  --secondary: #0f766e;
+  /* Teal intenso para indicadores; a variante de texto mantém contraste AA. */
+  --secondary: #0b6b63;
   --secondary-fill: #14b8a6;
   --secondary-soft: #d3f0ec;
   --on-secondary-soft: #0b4f4a;
 
-  --tertiary: #f5a623;
+  --tertiary: #805006;
   --tertiary-soft: #fdecc8;
+  --tertiary-ink: #ffffff;
 
-  --error: #d64550;
+  --error: #a92b3e;
   --error-soft: #fbdfe1;
   --on-error-soft: #7a2430;
+  --error-ink: #ffffff;
 
-  --shadow-light: #ffffff;
-  --shadow-dark: #c4c0da;
+  --shadow-surface: 0 2px 6px rgb(48 44 68 / 7%);
+  --shadow-control: 0 1px 3px rgb(48 44 68 / 10%);
+  --shadow-inset: inset 0 1px 2px rgb(48 44 68 / 8%);
+  --shadow-overlay: 0 16px 36px rgb(48 44 68 / 20%);
 
   /* Vidro (ver docs/decisions/0001-regra-de-vidro.md): superfície translúcida do tema */
   --vidro-tinta: #ffffff;
-  --vidro-opacidade: 52%;
-  --vidro-borda: rgba(255, 255, 255, 0.7);
+  --vidro-opacidade: 88%;
+  --vidro-borda: rgba(123, 108, 155, 0.28);
   --vidro-brilho: rgba(255, 255, 255, 0.95);
-  --vidro-sombra: rgba(51, 47, 74, 0.2);
-  --vidro-reflexo: rgba(255, 255, 255, 0.45);
-  /* Curva de mola suave, no estilo das transições do iOS */
+  --vidro-sombra: rgba(48, 44, 68, 0.14);
+  --vidro-reflexo: rgba(255, 255, 255, 0.52);
+  --vidro-profundidade: rgba(100, 47, 217, 0.055);
+  --vidro-selecao-borda: rgba(100, 47, 217, 0.24);
+  --vidro-selecao-brilho: rgb(255 255 255 / 68%);
+  --duracao-rapida: 150ms;
+  --duracao-ui: 240ms;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
   --mola: cubic-bezier(0.32, 0.72, 0, 1);
 
   color-scheme: light;
@@ -55,15 +62,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #2b2a38;
-    --ink: #f1effa;
-    --ink-soft: #a9a5c4;
-    --ink-mute: #8b87a8;
-    --line: #423f56;
+    --bg: #242230;
+    --surface-lowest: #2c2938;
+    --surface-low: #302d3e;
+    --surface-container: #353143;
+    --surface-high: #3b374b;
+    --surface-highest: #423d55;
+    --ink: #f4f1fa;
+    --ink-soft: #ccc6dc;
+    --ink-mute: #b8b3cb;
+    --line: #4c465e;
+    --control-line: #8f89a8;
 
-    --accent: #a586f5;
-    --accent-2: #8a68e0;
-    --accent-soft: #423a5c;
+    --accent: #c0a8ff;
+    --accent-2: #9d7df0;
+    --accent-soft: #44365b;
     --accent-ink: #211a3a;
 
     --secondary: #2dd4bf;
@@ -73,35 +86,48 @@
 
     --tertiary: #f7bb5c;
     --tertiary-soft: #4a3a1f;
+    --tertiary-ink: #36250b;
 
-    --error: #ef6b76;
+    --error: #ff929c;
     --error-soft: #4a2229;
     --on-error-soft: #f4b4bb;
+    --error-ink: #2d1016;
 
-    --shadow-light: #38374a;
-    --shadow-dark: #1a1922;
+    --shadow-surface: 0 2px 6px rgb(0 0 0 / 18%);
+    --shadow-control: 0 1px 3px rgb(0 0 0 / 24%);
+    --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 22%);
+    --shadow-overlay: 0 16px 36px rgb(0 0 0 / 38%);
 
-    --vidro-tinta: #ffffff;
-    --vidro-opacidade: 9%;
-    --vidro-borda: rgba(255, 255, 255, 0.16);
-    --vidro-brilho: rgba(255, 255, 255, 0.2);
-    --vidro-sombra: rgba(0, 0, 0, 0.5);
-    --vidro-reflexo: rgba(255, 255, 255, 0.07);
+    --vidro-tinta: #2c2938;
+    --vidro-opacidade: 88%;
+    --vidro-borda: rgba(196, 181, 232, 0.26);
+    --vidro-brilho: rgba(234, 225, 255, 0.24);
+    --vidro-sombra: rgba(0, 0, 0, 0.4);
+    --vidro-reflexo: rgba(255, 255, 255, 0.035);
+    --vidro-profundidade: rgba(0, 0, 0, 0.08);
+    --vidro-selecao-borda: rgba(192, 168, 255, 0.36);
+    --vidro-selecao-brilho: rgba(234, 225, 255, 0.13);
 
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #2b2a38;
-  --ink: #f1effa;
-  --ink-soft: #a9a5c4;
-  --ink-mute: #8b87a8;
-  --line: #423f56;
+  --bg: #242230;
+  --surface-lowest: #2c2938;
+  --surface-low: #302d3e;
+  --surface-container: #353143;
+  --surface-high: #3b374b;
+  --surface-highest: #423d55;
+  --ink: #f4f1fa;
+  --ink-soft: #ccc6dc;
+  --ink-mute: #b8b3cb;
+  --line: #4c465e;
+  --control-line: #8f89a8;
 
-  --accent: #a586f5;
-  --accent-2: #8a68e0;
-  --accent-soft: #423a5c;
+  --accent: #c0a8ff;
+  --accent-2: #9d7df0;
+  --accent-soft: #44365b;
   --accent-ink: #211a3a;
 
   --secondary: #2dd4bf;
@@ -111,20 +137,27 @@
 
   --tertiary: #f7bb5c;
   --tertiary-soft: #4a3a1f;
+  --tertiary-ink: #36250b;
 
-  --error: #ef6b76;
+  --error: #ff929c;
   --error-soft: #4a2229;
   --on-error-soft: #f4b4bb;
+  --error-ink: #2d1016;
 
-  --shadow-light: #38374a;
-  --shadow-dark: #1a1922;
+  --shadow-surface: 0 2px 6px rgb(0 0 0 / 18%);
+  --shadow-control: 0 1px 3px rgb(0 0 0 / 24%);
+  --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 22%);
+  --shadow-overlay: 0 16px 36px rgb(0 0 0 / 38%);
 
-  --vidro-tinta: #ffffff;
-  --vidro-opacidade: 9%;
-  --vidro-borda: rgba(255, 255, 255, 0.16);
-  --vidro-brilho: rgba(255, 255, 255, 0.2);
-  --vidro-sombra: rgba(0, 0, 0, 0.5);
-  --vidro-reflexo: rgba(255, 255, 255, 0.07);
+  --vidro-tinta: #2c2938;
+  --vidro-opacidade: 88%;
+  --vidro-borda: rgba(196, 181, 232, 0.26);
+  --vidro-brilho: rgba(234, 225, 255, 0.24);
+  --vidro-sombra: rgba(0, 0, 0, 0.4);
+  --vidro-reflexo: rgba(255, 255, 255, 0.035);
+  --vidro-profundidade: rgba(0, 0, 0, 0.08);
+  --vidro-selecao-borda: rgba(192, 168, 255, 0.36);
+  --vidro-selecao-brilho: rgba(234, 225, 255, 0.13);
 
   color-scheme: dark;
 }
@@ -140,12 +173,27 @@
     overscroll-behavior: none;
     min-height: max(884px, 100dvh);
     background: var(--bg);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color var(--duracao-ui) ease, color var(--duracao-ui) ease;
   }
   button,
   a,
   [role="button"] {
     touch-action: manipulation;
+  }
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  :where(input, textarea)::placeholder {
+    color: var(--ink-mute);
+    opacity: 1;
+  }
+  :where(input, textarea) {
+    caret-color: var(--accent);
+  }
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
   }
 }
 
@@ -162,36 +210,36 @@
   display: none;
 }
 
-/* ---------- componentes soft-UI reutilizáveis ---------- */
+/* ---------- superfícies sólidas e compatibilidade com o Soft UI ---------- */
 @layer components {
-  /* cartão "levantado" — troca o antigo neu-surface + bg-surface-container-lowest */
+  .cartao-superficie {
+    background-color: var(--surface-lowest);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+
+  /* As classes antigas mantêm os chamadores, com elevação discreta e sem halo. */
   .neu-surface {
-    box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-surface);
   }
   .neu-surface-sm {
-    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow-control);
   }
-  /* estado "afundado" — inputs, trilhas de slider/switch, chips selecionados */
-  .neu-inset {
-    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-  }
+  .neu-inset,
   .neu-inset-sm {
-    box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+    box-shadow: inset 0 0 0 1px var(--control-line), var(--shadow-inset);
+  }
+  :is(input, select, textarea).neu-inset-sm,
+  :is(input, select, textarea).neu-surface {
+    border: 1px solid var(--control-line);
+    box-shadow: var(--shadow-inset);
   }
   .neu-pressable {
-    transition: box-shadow 0.2s var(--mola), transform 0.3s var(--mola);
+    transition: box-shadow var(--duracao-rapida) ease, transform var(--duracao-ui) var(--ease-ui);
   }
   .neu-pressable:active {
-    box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
+    box-shadow: var(--shadow-inset);
     transform: translateY(1px);
-  }
-  .btn-accent-neu {
-    background: linear-gradient(145deg, var(--accent), var(--accent-2));
-    color: var(--accent-ink);
-    box-shadow: 6px 6px 14px var(--shadow-dark), -3px -3px 10px var(--shadow-light);
-  }
-  .btn-accent-neu:active {
-    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -223,7 +271,7 @@
   input,
   select,
   textarea {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 
@@ -253,19 +301,28 @@
    .vidro        sobre a superfície do tema (claro ou escuro)
    .vidro-midia  sobre foto escura: sempre translúcido branco, texto branco
    .vidro-acento botão principal, em vidro tingido com a cor de destaque
-   Barras fixas usam .vidro-topo / .vidro-base (só a borda do lado de dentro). */
+   .vidro-selecao é a lente da rota ativa, sem desfoque dentro de outro vidro.
+   Barras fixas usam .vidro-topo / .vidro-base (borda do lado de dentro). */
 @layer components {
   .vidro,
   .vidro-topo,
   .vidro-base {
-    background:
-      linear-gradient(180deg, var(--vidro-reflexo), transparent 45%),
-      color-mix(in srgb, var(--vidro-tinta) var(--vidro-opacidade), transparent);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    backdrop-filter: blur(24px) saturate(180%);
+    background: var(--surface-lowest);
     box-shadow:
       inset 0 1px 0 var(--vidro-brilho),
-      0 8px 24px -10px var(--vidro-sombra);
+      inset 0 -1px 0 var(--vidro-profundidade),
+      0 6px 24px -12px var(--vidro-sombra);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .vidro,
+    .vidro-topo,
+    .vidro-base {
+      background:
+        linear-gradient(155deg, var(--vidro-reflexo), transparent 50%, var(--vidro-profundidade)),
+        color-mix(in srgb, var(--vidro-tinta) var(--vidro-opacidade), transparent);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      backdrop-filter: blur(16px) saturate(140%);
+    }
   }
   .vidro {
     border: 1px solid var(--vidro-borda);
@@ -275,6 +332,24 @@
   }
   .vidro-base {
     border-top: 1px solid var(--vidro-borda);
+  }
+  .vidro-painel {
+    --vidro-opacidade: 98%;
+  }
+  .vidro-selecao {
+    color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow:
+      inset 0 0 0 1px var(--vidro-selecao-borda),
+      inset 0 1px 0 var(--vidro-selecao-brilho);
+  }
+  .vidro-controle {
+    transition: background-color var(--duracao-rapida) ease, color var(--duracao-rapida) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .vidro-controle:not(.vidro-selecao):hover {
+      background-color: var(--surface-container);
+    }
   }
   .vidro-midia {
     color: #fff;
@@ -299,33 +374,28 @@
   }
   .vidro-acento {
     color: var(--accent-ink);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 55%),
-      color-mix(in srgb, var(--accent) 80%, transparent);
-    transition: transform 0.35s var(--mola), filter 0.2s ease;
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(145deg, var(--accent), var(--accent-2));
+    transition: transform var(--duracao-ui) var(--ease-ui), filter var(--duracao-rapida) ease;
+    border: 1px solid color-mix(in srgb, var(--accent-ink) 18%, transparent);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      0 10px 24px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 4px 10px -5px var(--vidro-sombra);
   }
-  .vidro-acento:active {
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .vidro-acento {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 97%, transparent), color-mix(in srgb, var(--accent-2) 97%, transparent));
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+  .vidro-acento:not(:disabled):active {
     transform: scale(0.97);
   }
   /* Sem backdrop-filter o texto perderia contraste: cai para fundo quase opaco. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .vidro,
-    .vidro-topo,
-    .vidro-base {
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
-    }
     .vidro-midia,
     .vidro-midia-denso {
       background: rgba(27, 18, 56, 0.85);
-    }
-    .vidro-acento {
-      background: var(--accent);
     }
   }
 }
@@ -357,7 +427,7 @@
 /* Sombra própria do diálogo: o relevo neumórfico tem brilho claro (-x -y) que vira um halo
    branco nas laterais sobre o fundo escurecido. */
 .dialogo-sombra {
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28), 0 0 0 1px var(--shadow-dark);
+  box-shadow: var(--shadow-overlay);
 }
 .dialogo-fundo[data-state="open"] {
   animation: dialogo-fundo-entra 0.2s ease-out;
@@ -383,7 +453,7 @@
   }
 }
 
-/* ModalLimite (sem Radix): mesmo ritmo do diálogo, mas o painel não é centralizado por transform. */
+/* ModalLimite: painel Radix alinhado pelo overlay, com o mesmo ritmo dos diálogos. */
 @keyframes modal-painel-entra {
   from { opacity: 0; transform: translateY(8px) scale(0.97); }
   to { opacity: 1; transform: none; }
@@ -435,7 +505,7 @@
 /* Mesmas propriedades que o CSS do Google definia para a classe, mais o tamanho fixo (1em):
    enquanto a fonte não chega, o texto de reserva ("search", "domain_add"...) não pode alargar
    o layout; sem isso tudo salta quando ela carrega (CLS medido de 0,046 nas caixas do hero). */
-.material-symbols-outlined {
+:where(.material-symbols-outlined) {
   font-family: "Material Symbols Outlined";
   font-weight: normal;
   font-style: normal;
@@ -478,14 +548,7 @@
   margin: 0 -0.5rem 0 0;
   opacity: 0.7;
 }
-:root[data-theme="dark"] .campo-data::-webkit-calendar-picker-indicator {
-  filter: invert(1);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .campo-data::-webkit-calendar-picker-indicator {
-    filter: invert(1);
-  }
-}
+/* O navegador já usa o color-scheme do tema para desenhar o ícone nativo. */
 
 /* Cadeado do aviso de limite (components/ui/AvisoLimite.tsx): entra com um pequeno "pop". */
 @keyframes cadeado-pop {
@@ -507,5 +570,60 @@
 @media (prefers-reduced-motion: reduce) {
   .cadeado-pop {
     animation: none;
+  }
+}
+
+/* Cartão de vidro das telas de autenticação (components/ui/CartaoVidroAuth.tsx): o mesmo .vidro,
+   com uma base da cor do tema para o texto manter contraste AA sobre a foto de fundo. */
+@layer components {
+  .vidro-auth {
+    background:
+      linear-gradient(180deg, var(--vidro-reflexo), transparent 45%),
+      color-mix(in srgb, var(--bg) 74%, transparent);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .vidro-auth {
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+    }
+  }
+}
+
+/* O vidro continua legível quando o sistema pede menos transparência ou mais contraste. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .vidro,
+  .vidro-topo,
+  .vidro-base,
+  .vidro-midia,
+  .vidro-midia-denso,
+  .vidro-acento {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-color: var(--control-line);
+  }
+  .vidro,
+  .vidro-topo,
+  .vidro-base {
+    background: var(--surface-lowest);
+  }
+  .vidro-midia,
+  .vidro-midia-denso {
+    background: #1b1238;
+  }
+  .vidro-acento {
+    background: var(--accent);
+  }
+  .vidro-selecao {
+    box-shadow: inset 0 0 0 1px var(--control-line);
+  }
+}
+
+@media (forced-colors: active) {
+  .vidro-selecao {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  .cartao-superficie {
+    border-color: CanvasText;
   }
 }

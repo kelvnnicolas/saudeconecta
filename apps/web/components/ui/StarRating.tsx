@@ -8,7 +8,8 @@ export function StarRating({ nota, size = 16 }: { nota: number; size?: number })
           key={i}
           name="star"
           filled={i < Math.round(nota)}
-          className={`text-[${size}px] ${i < Math.round(nota) ? "text-tertiary" : "text-outline-variant"}`}
+          size={size}
+          className={i < Math.round(nota) ? "text-tertiary" : "text-outline-control"}
         />
       ))}
     </div>

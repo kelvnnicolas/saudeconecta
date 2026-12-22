@@ -25,8 +25,8 @@ function ItemDesktop({ item, ativo, pendencias }: { item: ItemNav; ativo: boolea
     <Link
       href={item.href}
       aria-current={ativo ? "page" : undefined}
-      className={`relative min-h-[44px] px-space-md rounded-full flex items-center gap-space-xs font-label-md text-label-md whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-        ativo ? "text-primary font-semibold neu-inset-sm" : "text-on-surface-variant hover:text-on-surface"
+      className={`vidro-controle relative min-h-[44px] px-space-sm xl:px-space-md rounded-full flex items-center gap-space-xs font-label-md text-label-md whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        ativo ? "vidro-selecao font-semibold" : "text-on-surface-variant hover:text-on-surface"
       }`}
     >
       <MaterialIcon name={item.icone} filled={ativo} className="text-[22px]" />
@@ -50,12 +50,12 @@ export function BarraSuperior() {
   const ativo = config ? itemAtivo(pathname, todosOsItens(config)) : null;
 
   return (
-    <header className="vidro-topo fixed top-0 inset-x-0 z-50 pt-safe">
-      <div className="mx-auto max-w-5xl h-16 px-gutter flex items-center gap-space-sm">
-        <span className="md:hidden">
+    <header className="fixed top-0 inset-x-0 z-50 pt-safe px-2 pointer-events-none">
+      <div className="vidro mx-auto max-w-6xl h-16 px-gutter flex items-center gap-space-sm rounded-b-2xl lg:rounded-2xl pointer-events-auto">
+        <span className="md:hidden lg:block xl:hidden">
           <Logo compact href="/inicio" rotulo="Ir para o início" />
         </span>
-        <span className="hidden md:block">
+        <span className="hidden md:block lg:hidden xl:block">
           <Logo href="/inicio" rotulo="Ir para o início" />
         </span>
 

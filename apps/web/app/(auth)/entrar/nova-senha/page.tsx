@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Logo } from "@/components/ui/Logo";
+import { FundoAuth } from "@/components/ui/FundoAuth";
+import { CartaoVidroAuth } from "@/components/ui/CartaoVidroAuth";
 import { CampoSenha, ChecklistSenha } from "@/components/ui/CampoSenha";
 import { type NovaSenhaInput, novaSenhaSchema } from "@/lib/validations/auth";
 import { mensagemDeErroAuth } from "@/lib/erros-auth";
@@ -58,18 +59,14 @@ export default function NovaSenhaPage() {
   }
 
   return (
-    <main className="relative flex-1 flex flex-col justify-center px-gutter py-space-xl bg-surface min-h-screen gap-space-lg">
-      <div className="flex flex-col items-center gap-space-xs">
-        <Logo />
-        <h1 className="font-headline-lg text-headline-lg text-on-surface">Nova senha</h1>
-      </div>
-
+    <FundoAuth variante="claro">
+      <CartaoVidroAuth titulo="Nova senha">
       {sessaoPronta === null && (
         <p className="text-center font-body-md text-body-md text-on-surface-variant">Validando o link...</p>
       )}
 
       {sessaoPronta === false && (
-        <div className="flex flex-col gap-space-sm max-w-sm w-full mx-auto text-center">
+        <div className="flex flex-col gap-space-sm text-center">
           <p className="font-body-md text-body-md text-on-surface">
             Este link é inválido ou expirou. Peça um novo para continuar.
           </p>
@@ -78,7 +75,7 @@ export default function NovaSenhaPage() {
       )}
 
       {sessaoPronta && (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-sm max-w-sm w-full mx-auto">
+        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-space-sm">
           <label className="flex flex-col gap-1">
             <span className="font-label-md text-label-md text-on-surface">Nova senha</span>
             <CampoSenha autoComplete="new-password" {...register("password")} />
@@ -96,12 +93,13 @@ export default function NovaSenhaPage() {
           <button
             type="submit"
             disabled={enviando}
-            className="h-12 rounded-xl neu-surface neu-pressable bg-primary text-on-primary font-label-md text-label-md disabled:opacity-60"
+            className="vidro-acento h-12 rounded-full transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label-md text-label-md disabled:opacity-60"
           >
             {enviando ? "Salvando..." : "Salvar nova senha"}
           </button>
         </form>
       )}
-    </main>
+      </CartaoVidroAuth>
+    </FundoAuth>
   );
 }

@@ -23,8 +23,8 @@ export function BarraInferior() {
   const ativo = itemAtivo(pathname, todosOsItens(config));
 
   return (
-    <nav aria-label="Principal, barra inferior" className="vidro-base fixed bottom-0 inset-x-0 z-50 pb-safe lg:hidden">
-      <ul className="mx-auto max-w-5xl h-16 px-gutter-sm flex items-stretch justify-around">
+    <nav aria-label="Principal, barra inferior" className="fixed bottom-0 inset-x-0 z-50 px-2 pb-safe lg:hidden pointer-events-none">
+      <ul className="vidro mx-auto mb-1 max-w-xl h-16 px-1 rounded-3xl flex items-stretch justify-around pointer-events-auto">
         {config.barraInferior.map((item) => {
           const ehAtivo = ativo?.id === item.id;
           return (
@@ -32,13 +32,13 @@ export function BarraInferior() {
               <Link
                 href={item.href}
                 aria-current={ehAtivo ? "page" : undefined}
-                className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl ${
+                className={`relative h-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl ${
                   ehAtivo ? "text-primary font-semibold" : "text-on-surface-variant hover:text-on-surface"
                 }`}
               >
                 <span
-                  className={`relative w-9 h-9 flex items-center justify-center rounded-full transition-shadow ${
-                    item.destaque ? "bg-primary text-on-primary neu-surface-sm" : ehAtivo ? "neu-inset-sm" : ""
+                  className={`relative w-11 h-9 flex items-center justify-center rounded-full ${
+                    item.destaque ? "vidro-acento" : ehAtivo ? "vidro-selecao" : "vidro-controle"
                   }`}
                 >
                   <MaterialIcon name={item.icone} filled={ehAtivo && !item.destaque} />
