@@ -56,6 +56,24 @@ Raios de 12 px nos campos, 16 px nos cartões, pílulas nos controles compactos 
 
 As rotas, ações, dados e permissões vêm da implementação existente e do [escopo contratado](docs/escopo-planos.md). Os padrões acima são os componentes já presentes na interface.
 
+## Relação com o kit Apple
+
+O kit Apple Design (e o Liquid Glass das diretrizes de materiais da Apple) é referência de acabamento, não de identidade. Onde ele diverge do SaúdeConecta, vale a regra do nicho: quem usa está trabalhando (plantão, escala, família procurando cuidado) e precisa ler dados de saúde com rapidez e confiança. Conferido em 2026-12-22.
+
+| Aspecto | Kit Apple | SaúdeConecta | Por quê |
+|---|---|---|---|
+| Cor de destaque | Azul único (`#0071E3`) | Roxo da marca na ação, teal no positivo | Identidade do [material original](docs/design/telas/_assets/identidade_visual.png) |
+| Fundo e superfícies | Branco/preto puros e três degraus | `surface` lavanda e cinco níveis de superfície | Agrupar listas e estados de painel sem caixas extras |
+| Fonte e ícones | SF Pro e SF Symbols | Inter (operação), Quicksand (marca) e Material Symbols | Fontes locais e licença livre na web |
+| Vidro | Translúcido sobre o conteúdo | `.vidro` a 88% sobre o tema; translúcido só sobre foto (`.vidro-midia`) | Texto legível sobre dados; o vidro fica na navegação e nas ações (ADR 0001) |
+| Cartões | Fundo, borda e sombra | Igual: `.cartao-superficie`, sólido | Converge |
+| Raios | Mínimo de 8 px | 12 px em campos, 16 px em cartões | Converge |
+| Curva | `cubic-bezier(0.25, 0.1, 0.25, 1)` em tudo | `--ease-ui` (saída suave) e `--mola` (diálogos e controle segmentado) | Mantidas: já respondem ao toque e combinam com o vidro |
+| Duração | 0,3 a 0,6 s; tema em 0,4 s em todos os elementos | 150 ms (`--duracao-rapida`) e 240 ms (`--duracao-ui`), só nas superfícies | Ação frequente e celular lento (T-017); durações soltas ainda a trocar por tokens (T-034) |
+| Toque | Botão encolhe ao pressionar | `.vidro-acento` a 97% | Converge |
+| Hover que eleva cartão, conteúdo que surge ao rolar, entrada em sequência, transição entre páginas | Presentes | Ausentes | A avaliar com o app construído (F-039); no painel, só o que ajudar a entender estado |
+| Movimento reduzido | Respeitado | Respeitado, com transparência e contraste do sistema | Converge |
+
 ## Do's and Don'ts
 
 - Usar cores semânticas e texto acompanhado de ícone nos estados relevantes. A verificação pública usa a expressão “Registro conferido pelo SaúdeConecta” conforme o F-031.
