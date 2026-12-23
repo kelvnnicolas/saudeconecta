@@ -118,6 +118,8 @@ spacing:
   space-xl: 2rem
 ---
 
+> Referência histórica dos mockups e da identidade original. Para os tokens e os componentes atuais da aplicação, consulte o [Design System do SaúdeConecta](../../../../DESIGN.md).
+
 ## Brand & Style
 
 This design system delivers a contemporary, human-centered medical marketplace interface tailored for mobile-first workflows in Next.js and Tailwind CSS. Built to connect certified healthcare practitioners with patients and institutional care contractors, the aesthetic balances clinical credibility with warmth, accessibility, and modern software clarity.

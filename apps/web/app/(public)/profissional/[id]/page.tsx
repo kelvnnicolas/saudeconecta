@@ -18,7 +18,6 @@ export default function PerfilPublicoProfissionalPage({ params }: { params: { id
   const [avaliacoes, setAvaliacoes] = useState<AvaliacaoRead[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
-  const [favorito, setFavorito] = useState(false);
   const { papel, session } = useCurrentUser();
   // Profissionais não iniciam contato com outros profissionais; visitantes veem o botão e caem no login.
   const podeContatar = !session || papel === "empresa";
@@ -43,7 +42,7 @@ export default function PerfilPublicoProfissionalPage({ params }: { params: { id
   if (carregando) {
     return (
       <>
-        <Header title="Perfil do Profissional" backHref="/buscar" />
+        <Header title="Perfil do profissional" backHref="/buscar" voltarPeloHistorico />
         <main className="flex-1 pt-20 px-gutter pb-space-lg bg-surface min-h-screen">
           <PaginaEsqueleto comTitulo={false} />
         </main>
@@ -54,7 +53,7 @@ export default function PerfilPublicoProfissionalPage({ params }: { params: { id
   if (erro || !profissional) {
     return (
       <>
-        <Header title="Perfil do Profissional" backHref="/buscar" />
+        <Header title="Perfil do profissional" backHref="/buscar" voltarPeloHistorico />
         <main className="flex-1 pt-16 px-gutter bg-surface min-h-screen flex flex-col items-center justify-center gap-space-sm text-center">
           <MaterialIcon name="error" className="text-[32px] text-error" />
           <p className="font-body-md text-body-md text-on-surface-variant">{erro ?? "Profissional não encontrado."}</p>
@@ -65,15 +64,7 @@ export default function PerfilPublicoProfissionalPage({ params }: { params: { id
 
   return (
     <>
-      <Header
-        title="Perfil do Profissional"
-        backHref="/buscar"
-        action={{
-          icon: favorito ? "favorite" : "favorite_border",
-          label: "Favoritar",
-          onClick: () => setFavorito((v) => !v),
-        }}
-      />
+      <Header title="Perfil do profissional" backHref="/buscar" voltarPeloHistorico />
       <main className="flex-1 pt-16 pb-32 bg-surface min-h-screen">
         <section className="w-full bg-gradient-to-b from-secondary-container to-surface px-gutter pt-space-lg pb-space-md flex flex-col items-center text-center gap-space-sm">
           <div className="relative">
@@ -199,8 +190,8 @@ export default function PerfilPublicoProfissionalPage({ params }: { params: { id
         </div>
       </main>
       {podeContatar && limiteAtingido && uso && (
-        <div className="vidro-base fixed bottom-0 z-50 w-full pb-safe px-gutter py-space-sm">
-          <div role="status" className="flex items-center gap-space-sm">
+        <div className="vidro-base fixed bottom-0 inset-x-0 z-50 pb-safe px-gutter py-space-sm">
+          <div role="status" className="mx-auto max-w-5xl flex items-center gap-space-sm">
             <span
               aria-hidden="true"
               className="cadeado-pop flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-primary-fixed text-primary"
@@ -223,10 +214,10 @@ export default function PerfilPublicoProfissionalPage({ params }: { params: { id
         </div>
       )}
       {podeContatar && !limiteAtingido && (
-      <div className="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)] px-gutter py-space-sm">
+      <div className="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)] px-gutter py-space-sm">
         <Link
           href={`/contato/novo?profissional_id=${profissional.user_id}&nome=${encodeURIComponent(profissional.nome)}`}
-          className="w-full h-12 rounded-xl neu-surface neu-pressable bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs neu-surface active:scale-[0.98] transition-transform"
+          className="mx-auto w-full max-w-5xl h-12 rounded-xl neu-surface neu-pressable bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-[0.98] transition-transform"
         >
           <MaterialIcon name="chat" className="text-[20px]" />
           Entrar em contato

@@ -49,7 +49,7 @@ export default function MinhaAssinaturaPage() {
   if (carregandoAssinatura) {
     return (
       <>
-        <Header title="Minha Assinatura" backHref="/perfil" />
+        <Header title="Assinatura e plano" backHref="/perfil" />
         <main className="flex-1 pt-20 px-gutter pb-space-lg bg-surface min-h-screen">
           <PaginaEsqueleto comTitulo={false} />
         </main>
@@ -60,7 +60,7 @@ export default function MinhaAssinaturaPage() {
   if (erro && !assinatura) {
     return (
       <>
-        <Header title="Minha Assinatura" backHref="/perfil" />
+        <Header title="Assinatura e plano" backHref="/perfil" />
         <main className="flex-1 pt-16 px-gutter bg-surface min-h-screen flex flex-col items-center justify-center gap-space-sm text-center">
           <MaterialIcon name="error" className="text-[32px] text-error" />
           <p className="font-body-md text-body-md text-on-surface-variant">{erro}</p>
@@ -78,7 +78,7 @@ export default function MinhaAssinaturaPage() {
 
   return (
     <>
-      <Header title="Minha Assinatura" backHref="/perfil" />
+      <Header title="Assinatura e plano" backHref="/perfil" />
       <main className="flex-1 pt-16 pb-space-xl px-gutter bg-surface min-h-screen flex flex-col gap-space-md mt-space-sm">
         <section className="rounded-2xl p-space-md neu-surface bg-gradient-to-br from-primary to-primary-container text-on-primary flex flex-col gap-space-sm">
           <div className="flex items-center justify-between">

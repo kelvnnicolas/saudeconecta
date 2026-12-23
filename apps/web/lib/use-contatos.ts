@@ -36,7 +36,7 @@ export function useContatos() {
               const perfil = await buscarNome(id);
               return [id, perfil.nome] as const;
             } catch {
-              return [id, papel === "profissional" ? "Empresa" : "Profissional"] as const;
+              return [id, papel === "profissional" ? "Contratante" : "Profissional"] as const;
             }
           }),
         );

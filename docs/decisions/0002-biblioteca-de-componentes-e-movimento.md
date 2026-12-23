@@ -43,6 +43,8 @@ Uma biblioteca **sem visual**, que entrega teclado, foco, Esc, `aria-*` e portal
 
 **Adotado:** Radix, começando por `react-radio-group` (Aparência do F-036) e `react-dialog` (trocando a lógica do `ModalLimite`). O visual fica igual; só sai o código de teclado escrito à mão.
 
+Na primeira migração do T-033, o `ModalLimite` usa `Dialog.Root`, `Trigger`, `Portal`, `Overlay`, `Content`, `Title` e `Description`, preservando o painel inferior no celular e centralizado no desktop. `react-dialog` 1.3.1 já estava instalado pelo `react-alert-dialog` e passou a ser declarado diretamente, com a mesma resolução no lockfile. O modal fornece as primitivas ao `AvisoLimite`, de modo que os avisos em página continuam independentes do pacote de diálogo.
+
 ### 2. Retorno das ações: toasts
 
 `sonner`, para "Perfil atualizado", "Notificações marcadas como lidas" e erros de rede. Pequeno e sem estilo imposto (aceita classes). Alternativa: o `Toast` do Radix, se ele já tiver sido adotado.

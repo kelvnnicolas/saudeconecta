@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { RastroDeNavegacao } from "@/components/navegacao/RastroDeNavegacao";
 
 // Fontes hospedadas no projeto (app/fonts/, subconjunto latino das variáveis do Google Fonts,
 // licença OFL). Com `next/font/google` o build buscava o CSS no Google duas vezes e, quando as
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen">
+        <RastroDeNavegacao />
         {children}
       </body>
     </html>

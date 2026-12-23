@@ -86,10 +86,10 @@ export default function PlanosEmpresaPage() {
 
   return (
     <>
-      <Header title="Planos" backHref="/buscar" />
+      <Header title="Planos" backHref="/" voltarPeloHistorico />
       <main className="flex-1 pt-16 pb-space-xl px-gutter bg-surface min-h-screen flex flex-col gap-space-md">
         <section className="flex flex-col gap-1 mt-space-sm">
-          <h1 className="font-headline-md text-headline-md text-on-surface">Banco de Talentos Clínicos</h1>
+          <h1 className="font-headline-md text-headline-md text-on-surface">Escolha seu plano</h1>
           <p className="font-body-md text-body-md text-on-surface-variant">
             Assine para publicar demandas e entrar em contato com profissionais.
           </p>

@@ -52,7 +52,7 @@ export default function ConfiguracoesPage() {
             <div className="flex items-center justify-between gap-space-sm">
               <dt className="font-body-md text-body-md text-on-surface-variant">Tipo de conta</dt>
               <dd className="font-body-md text-body-md text-on-surface">
-                {papel === "empresa" ? "Empresa" : "Profissional"}
+                {papel === "empresa" ? "Contratante" : "Profissional"}
               </dd>
             </div>
           </dl>

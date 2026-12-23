@@ -39,11 +39,11 @@ export function Logo({
     <Link
       href={href}
       aria-label={rotulo}
-      className={`inline-flex items-center gap-2 flex-shrink-0 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 min-h-11 min-w-11 flex-shrink-0 ${className}`}
     >
       <LogoMark size={compact ? 20 : 28} />
       {!compact && (
-        <span className="font-headline-md text-headline-md font-bold text-on-surface whitespace-nowrap">
+        <span className="font-brand text-headline-md font-bold text-on-surface whitespace-nowrap">
           Saúde<span className="text-primary">Conecta</span>
         </span>
       )}

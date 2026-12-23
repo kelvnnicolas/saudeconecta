@@ -53,7 +53,7 @@ export default function DetalheContatoPage({ params }: { params: { id: string } 
           const perfil = await buscar(outroId);
           setNomeOutraParte(perfil.nome);
         } catch {
-          setNomeOutraParte(papel === "profissional" ? "Empresa" : "Profissional");
+          setNomeOutraParte(papel === "profissional" ? "Contratante" : "Profissional");
         }
       })
       .catch((e) => setErroCarregar(e instanceof Error ? e.message : "Não foi possível carregar o contato."))
@@ -139,7 +139,7 @@ export default function DetalheContatoPage({ params }: { params: { id: string } 
   if (carregando) {
     return (
       <>
-        <Header title="Detalhes do Contato" backHref="/contatos" />
+        <Header title="Conversa" backHref="/contatos" />
         <main className="flex-1 pt-20 px-gutter pb-space-lg bg-surface min-h-screen">
           <PaginaEsqueleto comTitulo={false} />
         </main>
@@ -150,7 +150,7 @@ export default function DetalheContatoPage({ params }: { params: { id: string } 
   if (erroCarregar || !contato) {
     return (
       <>
-        <Header title="Detalhes do Contato" backHref="/contatos" />
+        <Header title="Conversa" backHref="/contatos" />
         <main className="flex-1 pt-16 px-gutter bg-surface min-h-screen flex flex-col items-center justify-center gap-space-sm text-center">
           <MaterialIcon name="error" className="text-[32px] text-error" />
           <p className="font-body-md text-body-md text-on-surface-variant">
@@ -163,7 +163,7 @@ export default function DetalheContatoPage({ params }: { params: { id: string } 
 
   return (
     <>
-      <Header title="Detalhes do Contato" backHref="/contatos" />
+      <Header title="Conversa" backHref="/contatos" />
       <main className="flex-1 pt-16 pb-space-xl px-gutter bg-surface min-h-screen flex flex-col gap-space-md">
         <section className="bg-surface-container-lowest rounded-2xl neu-surface p-space-md flex flex-col gap-space-xs mt-space-sm">
           <h1 className="font-title-md text-title-md text-on-surface">{nomeOutraParte}</h1>
@@ -272,11 +272,13 @@ export default function DetalheContatoPage({ params }: { params: { id: string } 
                   key={valor}
                   onClick={() => setValue("nota", valor, { shouldValidate: true })}
                   aria-label={`${valor} estrela(s)`}
+                  aria-pressed={valor === nota}
+                  className="h-11 w-11 inline-flex items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <MaterialIcon
                     name="star"
                     filled={valor <= nota}
-                    className={`text-[28px] ${valor <= nota ? "text-tertiary" : "text-outline-variant"}`}
+                    className={`text-[28px] ${valor <= nota ? "text-tertiary" : "text-outline-control"}`}
                   />
                 </button>
               ))}

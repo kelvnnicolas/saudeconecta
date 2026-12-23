@@ -8,9 +8,12 @@ import { useContatos } from "@/lib/use-contatos";
 import { useCurrentUser } from "@/lib/use-current-user";
 import { useNotificacoes } from "@/lib/use-notificacoes";
 import type { MinhaDemandaRead } from "@/lib/types";
-import { Atencao, CARTAO, ConversasRecentes, TituloDeBloco } from "./Blocos";
+import { Atencao, BuscaDoInicio, CARTAO, ConversasRecentes, FileiraDeEspecialidades, TituloDeBloco } from "./Blocos";
 
-/** Central da organização: demandas publicadas, interessados novos, conversas e atalho de busca. */
+/**
+ * Central de quem contrata: busca e especialidades no topo (a tarefa mais frequente), a pendência
+ * mais urgente em destaque, demandas publicadas e conversas.
+ */
 export function InicioEmpresa() {
   const { empresa } = useCurrentUser();
   const { itens: notificacoes } = useNotificacoes();
@@ -45,6 +48,14 @@ export function InicioEmpresa() {
           </p>
         </div>
       </div>
+
+      <section aria-labelledby="inicio-encontrar" className="flex flex-col gap-space-sm">
+        <TituloDeBloco id="inicio-encontrar" href="/buscar" rotuloLink="Ver todos">
+          Encontre um profissional
+        </TituloDeBloco>
+        <BuscaDoInicio />
+        <FileiraDeEspecialidades />
+      </section>
 
       <div className="grid gap-space-md lg:grid-cols-3 lg:items-start">
         <div className="flex flex-col gap-space-md lg:col-span-2">
@@ -119,20 +130,6 @@ export function InicioEmpresa() {
         </div>
 
         <div className="flex flex-col gap-space-md">
-          <section aria-labelledby="inicio-buscar" className={CARTAO}>
-            <TituloDeBloco id="inicio-buscar">Procurando alguém?</TituloDeBloco>
-            <p className="font-body-md text-body-md text-on-surface-variant">
-              Pesquise por especialidade, veja o perfil e quem tem registro conferido.
-            </p>
-            <Link
-              href="/buscar"
-              className="self-start inline-flex items-center gap-1 h-11 px-space-md rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-              <MaterialIcon name="person_search" className="text-[18px]" />
-              Buscar profissionais
-            </Link>
-          </section>
-
           <ConversasRecentes contatos={contatos} carregando={carregandoContatos} nomeDaOutraParte={nomeDaOutraParte} />
         </div>
       </div>

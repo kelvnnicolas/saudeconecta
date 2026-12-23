@@ -21,7 +21,6 @@ const ABAS: { value: "todas" | StatusDemanda; label: string }[] = [
 export default function MinhasDemandasPage() {
   const { uso, plano } = useCota();
   const limiteAtingido = estadoDaCota(uso) === "esgotada";
-  const [limiteAberto, setLimiteAberto] = useState(false);
   const [demandas, setDemandas] = useState<MinhaDemandaRead[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
@@ -76,18 +75,23 @@ export default function MinhasDemandasPage() {
     <>
       <main className="flex-1 pt-space-md pb-24 px-gutter bg-surface min-h-screen flex flex-col gap-space-md">
         <div className="flex items-center justify-between">
-          <h1 className="font-headline-md text-headline-md text-on-surface min-w-0">Minhas Demandas</h1>
+          <h1 className="font-headline-md text-headline-md text-on-surface min-w-0">Minhas demandas</h1>
           <div className="flex items-center gap-space-xs">
             {limiteAtingido && uso ? (
-              <button
-                type="button"
-                onClick={() => setLimiteAberto(true)}
-                aria-haspopup="dialog"
-                aria-label="Nova demanda (limite do mês atingido)"
-                className="w-11 h-11 flex items-center justify-center rounded-full bg-primary text-on-primary neu-surface"
-              >
-                <MaterialIcon name="lock" />
-              </button>
+              <ModalLimite
+                uso={uso}
+                plano={plano}
+                contexto="demanda"
+                gatilho={(
+                  <button
+                    type="button"
+                    aria-label="Nova demanda (limite do mês atingido)"
+                    className="w-11 h-11 flex items-center justify-center rounded-full bg-primary text-on-primary neu-surface"
+                  >
+                    <MaterialIcon name="lock" />
+                  </button>
+                )}
+              />
             ) : (
               <Link
                 href="/demandas/nova"
@@ -199,9 +203,6 @@ export default function MinhasDemandasPage() {
           )}
         </div>
       </main>
-      {uso && (
-        <ModalLimite aberto={limiteAberto} onFechar={() => setLimiteAberto(false)} uso={uso} plano={plano} contexto="demanda" />
-      )}
     </>
   );
 }

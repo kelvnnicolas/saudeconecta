@@ -10,7 +10,7 @@ export function BotaoEntrar() {
   return (
     <Link
       href="/entrar"
-      className="vidro-acento h-10 px-space-md rounded-full flex items-center flex-shrink-0 font-label-md text-label-md transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="vidro-acento h-11 px-space-md rounded-full flex items-center flex-shrink-0 font-label-md text-label-md transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       Entrar
     </Link>

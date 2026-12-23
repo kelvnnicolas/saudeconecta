@@ -80,7 +80,7 @@ export function ThemeSettings() {
           <RadioGroup.Item
             key={op.value}
             value={op.value}
-            className="segmento h-10 rounded-full flex items-center justify-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface data-[state=checked]:text-primary data-[state=checked]:neu-surface-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="segmento min-h-11 rounded-full flex items-center justify-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface data-[state=checked]:text-primary data-[state=checked]:bg-primary-fixed data-[state=checked]:neu-surface-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span aria-hidden="true" className="flex">
               <MaterialIcon name={op.icon} className="text-[18px]" filled={tema === op.value} />

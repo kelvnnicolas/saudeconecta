@@ -23,7 +23,7 @@ export function DemandCard({
   footer: React.ReactNode;
 }) {
   return (
-    <article className="bg-surface-container-lowest rounded-2xl p-space-md neu-surface flex flex-col gap-space-sm">
+    <article className="cartao-superficie p-space-md flex flex-col gap-space-sm">
       <div className="flex items-start justify-between gap-space-sm">
         <div className="flex flex-col gap-0.5 min-w-0">
           <span className="font-title-md text-title-md text-on-surface truncate">{headerTitle}</span>
@@ -35,7 +35,7 @@ export function DemandCard({
         <DemandaStatusBadge status={demanda.status} />
       </div>
       <p className="font-body-md text-body-md text-on-surface line-clamp-2">{demanda.descricao}</p>
-      <div className="flex flex-wrap items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant">
+      <div className="flex flex-wrap items-center gap-space-sm font-label-sm text-label-sm text-on-surface-variant tabular-nums">
         <span className="inline-flex items-center gap-1">
           <MaterialIcon name="calendar_month" className="text-[16px]" />
           Início {formatarData(demanda.data_inicio)}

@@ -41,7 +41,7 @@ export default function MeuPerfilPage() {
     <>
       <main className="flex-1 pt-space-md pb-24 px-gutter bg-surface min-h-screen flex flex-col gap-space-md">
         <h1 className="font-headline-md text-headline-md text-on-surface">
-          {empresa ? "Perfil da organização" : "Meu perfil"}
+          Meu perfil
         </h1>
 
         <section className="flex flex-col items-center gap-space-sm bg-surface-container-lowest rounded-2xl p-space-md neu-surface">
@@ -99,7 +99,7 @@ export default function MeuPerfilPage() {
 
         {empresa && (
           <section className="bg-surface-container-lowest rounded-2xl p-space-md neu-surface flex flex-col gap-space-xs">
-            <h2 className="font-title-md text-title-md text-on-surface">Dados da empresa</h2>
+            <h2 className="font-title-md text-title-md text-on-surface">Dados do contratante</h2>
             <p className="font-body-md text-body-md text-on-surface-variant">{empresa.nome_fantasia}</p>
             <p className="font-body-md text-body-md text-on-surface-variant capitalize">{empresa.tipo.replace("_", " ")}</p>
             <Link href="/assinatura" className="self-start font-label-sm text-label-sm text-primary">
