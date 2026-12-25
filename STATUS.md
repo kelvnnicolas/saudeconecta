@@ -72,6 +72,10 @@
 
 Mais recente primeiro. Uma linha por entrega; IDs referem-se ao `nextmove.md`.
 
+### 2026-12-25
+
+- **Erros silenciosos em demandas e foto de perfil** (B-018 e B-020, correção de defeitos em telas entregues, `1a79d00`, branch `fix/b-018-b-020`): em `/demandas`, quando o servidor recusa a troca de status com `transicao_invalida` (outra aba ou o job de expiração já mudou a demanda), a tela agora avisa "Esta demanda não está mais aberta, então não dá para alterá-la." e recarrega a lista com o estado real, em vez de só desfazer a mudança. Os outros erros seguem como antes. O seletor de foto do perfil passou de `image/*` para `image/jpeg,image/png,image/webp`, os tipos que a API aceita, e deixa de oferecer HEIC. **Verificado:** `typecheck`, `lint` e 91 testes; navegador a 815 px com API fictícia local devolvendo 409: aviso exibido, demanda recarregada como "Expirada" e contadores atualizados; `accept` do seletor conferido no perfil do contratante. **Não verificado:** API real, job de expiração real e seletor de arquivos no iPhone.
+
 ### 2026-12-22
 
 - **Deploy na Vercel voltou a passar** (B-022, `3d20466`, PR #102): o vitest 5.1 (PR #92) pede `@types/node` 22 ou 24 e o projeto fixava a 20, então o `npm install` da Vercel parava com `ERESOLVE` em todo deploy. `@types/node` subiu para `^24`. O lockfile regenerado com o npm 11.6.2 local tinha apagado `@emnapi/core` e `@emnapi/runtime`, o que quebrava o `npm ci` do CI; as duas entradas voltaram, sem mudar versões. **Verificado:** `npm ci`, tipos, lint e 77 testes na branch; no PR, os checks Frontend, Backend e Vercel passaram. Em produção desde 2026-12-22 (`dpl_C5shzP97…`, pronto em ~1 min, servido em `saudeconecta-pi.vercel.app`); `/`, `/buscar`, `/entrar` e `/empresa/planos` respondem 200.

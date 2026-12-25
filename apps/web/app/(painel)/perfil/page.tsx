@@ -57,7 +57,7 @@ export default function MeuPerfilPage() {
               <MaterialIcon name={enviandoAvatar ? "progress_activity" : "photo_camera"} className="text-[16px]" />
             </span>
           </button>
-          <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={onAvatarSelecionado} />
+          <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={onAvatarSelecionado} />
           <div className="text-center">
             <p className="font-title-md text-title-md text-on-surface">{nome}</p>
             <p className="font-caption text-caption text-on-surface-variant">{session?.user.email}</p>
