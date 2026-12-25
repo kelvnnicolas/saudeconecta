@@ -11,6 +11,9 @@ import { api, ApiError } from "@/lib/api";
 import { estadoDaCota, useCota } from "@/lib/use-uso-mensal";
 import type { DemandaDetalheEmpresa, InteressadoRead, MinhaDemandaRead, StatusDemanda } from "@/lib/types";
 
+/** B-018: o servidor recusou a troca porque a demanda já não está no estado que a tela mostrava. */
+const DEMANDA_JA_MUDOU = "Esta demanda não está mais aberta, então não dá para alterá-la.";
+
 const ABAS: { value: "todas" | StatusDemanda; label: string }[] = [
   { value: "todas", label: "Todas" },
   { value: "aberta", label: "Abertas" },
@@ -65,9 +68,15 @@ export default function MinhasDemandasPage() {
       await api.atualizarStatusDemanda(id, status);
     } catch (e) {
       setDemandas(anterior); // reverte o optimistic update
-      if (!(e instanceof ApiError && e.code === "transicao_invalida")) {
-        setErro(e instanceof Error ? e.message : "Não conseguimos atualizar a demanda. Tente de novo.");
+      if (e instanceof ApiError && e.code === "transicao_invalida") {
+        // Outra aba ou o job de expiração já mudou o status: avisa e traz o estado real.
+        setErro(DEMANDA_JA_MUDOU);
+        api.minhasDemandas().then(setDemandas).catch(() => {
+          // sem recarga, a lista fica como estava e o aviso continua valendo
+        });
+        return;
       }
+      setErro(e instanceof Error ? e.message : "Não conseguimos atualizar a demanda. Tente de novo.");
     }
   }
 
